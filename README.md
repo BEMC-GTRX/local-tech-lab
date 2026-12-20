@@ -53,7 +53,7 @@ curl -s http://127.0.0.1:8080/api/scoreboard
 
 | Comando | Qué hace |
 |---------|----------|
-| `./lab.sh start` | Genera secreto, renderiza nginx y arranca todo |
+| `./lab.sh start` | Genera el secreto (solo si no existe), crea la configuración de nginx y arranca todo |
 | `./lab.sh status` | Estado de procesos y marcador |
 | `./lab.sh stop` / `restart` | Detener / reiniciar (el estado en memoria se pierde) |
 | `./lab.sh reset` | Borra secreto y estado: **flags nuevas** en el próximo `start` |
@@ -62,6 +62,8 @@ curl -s http://127.0.0.1:8080/api/scoreboard
 | `./walkthrough.sh` | Resolución guiada paso a paso (spoiler, ideal para video) |
 
 Variables opcionales: `LTL_PORT` (8080), `LTL_DEBUG_PORT` (9000), `LTL_BIND` (127.0.0.1).
+
+Si cambias los puertos, `walkthrough.sh` no los toma de esas variables: pásale las URL con `LTL_URL` (por defecto `http://127.0.0.1:8080`) y `LTL_DIAG_URL` (por defecto `http://127.0.0.1:9000`). La pista de la misión M1 siempre menciona el puerto 9000.
 
 ## Arquitectura
 
@@ -73,7 +75,7 @@ Variables opcionales: `LTL_PORT` (8080), `LTL_DEBUG_PORT` (9000), `LTL_BIND` (12
 ```
 
 - Las flags se derivan con `HMAC(secreto, misión)`: no están en el repo y cambian con `./lab.sh reset`.
-- Todo el estado vive en memoria: no escribe archivos subidos a disco ni ejecuta comandos.
+- El progreso y los archivos subidos viven en memoria: no escribe en disco lo que subes ni ejecuta comandos. Lo único que se guarda es el secreto, en `.run/secret`, por eso las flags no cambian al reiniciar.
 
 ## Estructura
 
